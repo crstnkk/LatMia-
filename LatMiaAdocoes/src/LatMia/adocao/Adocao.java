@@ -1,9 +1,12 @@
-package LatMia;
+package LatMia.adocao;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
+import LatMia.adotante.Adotante;
+import LatMia.animal.Animal;
 
 public class Adocao {
 

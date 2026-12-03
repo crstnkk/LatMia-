@@ -1,4 +1,7 @@
-package LatMia;
+package LatMia.animal;
+
+import LatMia.especie.Especie;
+import LatMia.especie.Raca;
 
 public class Animal {
 
@@ -14,6 +17,15 @@ public class Animal {
 	private String localizacao;
 	private Raca raca;
 	private Especie especie;
+	private final FichaTecnica ficha;
+
+	public Animal() {
+		this.ficha = new FichaTecnica();
+	}
+
+	public FichaTecnica getFicha() {
+		return ficha;
+	}
 
 	public int getId() {
 		return id;

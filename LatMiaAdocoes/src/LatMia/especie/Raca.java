@@ -1,4 +1,4 @@
-package LatMia;
+package LatMia.especie;
 
 public class Raca {
 

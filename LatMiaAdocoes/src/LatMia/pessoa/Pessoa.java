@@ -1,20 +1,21 @@
-package LatMia;
+package LatMia.pessoa;
 import java.time.LocalDate;
 import java.time.Period;
 
 
 public abstract class Pessoa {
 	
-	private int cpf;
+	private String cpf;
 	private String nome;
 	private String telefone; 
 	private LocalDate dataNascimento;
 	
 	
-	public int getCpf() {
+	
+	public String getCpf() {
 		return cpf;
 	}
-	public void setCpf(int cpf) {
+	public void setCpf(String cpf) {
 		this.cpf = cpf;
 	}
 	public String getNome() {

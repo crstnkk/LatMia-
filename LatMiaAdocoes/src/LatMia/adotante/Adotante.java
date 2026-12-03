@@ -1,4 +1,6 @@
-package LatMia;
+package LatMia.adotante;
+
+import LatMia.pessoa.Pessoa;
 
 public class Adotante extends Pessoa {
 

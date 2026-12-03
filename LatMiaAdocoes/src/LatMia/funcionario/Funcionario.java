@@ -1,4 +1,6 @@
-package LatMia;
+package LatMia.funcionario;
+
+import LatMia.pessoa.Pessoa;
 
 public class Funcionario extends Pessoa {
 

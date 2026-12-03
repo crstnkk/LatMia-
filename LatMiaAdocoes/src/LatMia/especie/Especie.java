@@ -1,4 +1,4 @@
-package LatMia;
+package LatMia.especie;
 
 import java.util.ArrayList;
 import java.util.Collections;
