@@ -3,6 +3,9 @@ package LatMia;
 import java.sql.SQLException;
 import java.util.List;
 
+import LatMia.adocao.Adocao;
+import LatMia.adocao.AdocaoBO;
+import LatMia.adotante.AdotanteBO;
 import LatMia.animal.Animal;
 import LatMia.animal.AnimalBO;
 import LatMia.animal.FichaTecnica;
@@ -10,6 +13,8 @@ import LatMia.animal.FichaTecnica;
 public class MenuAdotante {
 
 	private static final AnimalBO animalBO = new AnimalBO();
+	private static final AdotanteBO adotanteBO = new AdotanteBO();
+	private static final AdocaoBO adocaoBO = new AdocaoBO();
 
 	public static void abrir() {
 		while (true) {
@@ -58,9 +63,29 @@ public class MenuAdotante {
 			Animal escolhido = procurar(animais, codigo);
 			if (escolhido == null) {
 				System.out.println("Esse código não está na lista.");
-			} else {
-				mostrarDetalhes(escolhido);
+				continue;
 			}
+
+			mostrarDetalhes(escolhido);
+			if (Teclado.lerSimNao("\nDeseja adotar " + escolhido.getNome() + "? (s/n): ") && adotar(escolhido)) {
+				return;
+			}
+		}
+	}
+
+	private static boolean adotar(Animal animal) throws SQLException {
+		try {
+			String cpf = Teclado.lerTexto("Seu CPF: ");
+			if (adotanteBO.buscarPorCpf(cpf) == null) {
+				MenuFuncionario.cadastrarAdotante(cpf);
+			}
+			Adocao adocao = adocaoBO.registrar(cpf, List.of(animal.getId()));
+			System.out.println("\nAdoção registrada com o código " + adocao.getId() + ". Parabéns, " + animal.getNome()
+					+ " agora tem um lar!");
+			return true;
+		} catch (IllegalArgumentException e) {
+			System.out.println("Atenção: " + e.getMessage());
+			return false;
 		}
 	}
 

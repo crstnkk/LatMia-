@@ -9,6 +9,8 @@ public class Teclado {
 
 	public static final DateTimeFormatter FORMATO_DATA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
+	private static final DateTimeFormatter ENTRADA_DATA = DateTimeFormatter.ofPattern("d/M/uuuu");
+
 	private static final Scanner scanner = new Scanner(System.in);
 
 	public static String lerTexto(String pergunta) {
@@ -52,7 +54,7 @@ public class Teclado {
 	public static LocalDate lerData(String pergunta) {
 		while (true) {
 			try {
-				return LocalDate.parse(lerTexto(pergunta), FORMATO_DATA);
+				return LocalDate.parse(lerTexto(pergunta), ENTRADA_DATA);
 			} catch (DateTimeParseException e) {
 				System.out.println("Data inválida. Use dd/mm/aaaa.");
 			}

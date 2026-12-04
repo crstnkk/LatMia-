@@ -77,15 +77,13 @@ public class MenuFuncionario {
 				default -> System.out.println("Opção inválida.");
 				}
 			} catch (IllegalArgumentException e) {
-				System.out.println("Atenção: " + e.getMessage()); 
+				System.out.println("Atenção: " + e.getMessage());
 			} catch (SQLException e) {
 				System.out.println("Erro no banco de dados: " + e.getMessage());
 			}
 			Teclado.pausar();
 		}
 	}
-
-	// ---------------------------------------------------------------- animais
 
 	private static void cadastrarAnimal() throws SQLException {
 		System.out.println("\n--- CADASTRAR ANIMAL ---");
@@ -130,8 +128,6 @@ public class MenuFuncionario {
 		System.out.println("Animal inativado.");
 	}
 
-	// ---------------------------------------------------------------- adoções
-
 	private static void registrarAdocao() throws SQLException {
 		System.out.println("\n--- REGISTRAR ADOÇÃO ---");
 		List<Animal> disponiveis = animalBO.listarDisponiveis();
@@ -162,7 +158,7 @@ public class MenuFuncionario {
 		System.out.println("Adoção registrada com o código " + adocao.getId() + ".");
 	}
 
-	private static void cadastrarAdotante(String cpf) throws SQLException {
+	static void cadastrarAdotante(String cpf) throws SQLException {
 		System.out.println("CPF não cadastrado. Informe os dados do adotante:");
 		Adotante a = new Adotante();
 		a.setCpf(cpf);
@@ -194,8 +190,6 @@ public class MenuFuncionario {
 			}
 		}
 	}
-
-	// -------------------------------------------------------------- relatórios
 
 	private static void menuRelatorios() throws SQLException {
 		System.out.println("\n--- RELATÓRIOS ---");
