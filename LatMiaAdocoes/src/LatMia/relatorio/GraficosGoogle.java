@@ -19,8 +19,8 @@ public class GraficosGoogle {
 	}
 
 	public static void tempoMedioEstadia(TempoMedioEstadiaDTO dto) {
-		String dados = String.format(Locale.US, "['Rótulo','Valor'],['Dias',%.1f]", dto.getDiasMedios());
-		mostrar("Tempo médio de estadia (dias)", "Gauge", dados);
+		String dados = String.format(Locale.US, "['Descrição','Dias'],['Média de estadia',%.1f]", dto.getDiasMedios());
+		mostrar("Tempo médio de estadia (" + dto.getAnimaisConsiderados() + " animais)", "ColumnChart", dados);
 	}
 
 	public static void custoPorAnimal(List<CustoVeterinarioDTO> lista) {
@@ -42,7 +42,7 @@ public class GraficosGoogle {
 	private static void mostrar(String titulo, String tipo, String dados) {
 		String html = "<html><head><meta charset='UTF-8'>"
 				+ "<script src='https://www.gstatic.com/charts/loader.js'></script>"
-				+ "<script>google.charts.load('current',{packages:['corechart','gauge']});"
+				+ "<script>google.charts.load('current',{packages:['corechart']});"
 				+ "google.charts.setOnLoadCallback(function(){"
 				+ "new google.visualization." + tipo + "(document.getElementById('g')).draw("
 				+ "google.visualization.arrayToDataTable([" + dados + "]),{title:'" + titulo + "'});});</script>"
