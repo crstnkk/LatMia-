@@ -10,7 +10,6 @@ import java.util.List;
 
 import LatMia.banco.ConexaoBD;
 
-// Cuida de Especie e de suas Racas (composição: a raça só existe dentro da espécie)
 public class EspecieDAO {
 
 	public Especie inserir(Especie e) throws SQLException {
@@ -28,7 +27,6 @@ public class EspecieDAO {
 		return e;
 	}
 
-	// A raça é criada pela espécie (adicionarRaca) e depois gravada no banco
 	public Raca inserirRaca(Especie e, String nomeRaca) throws SQLException {
 		Raca r = e.adicionarRaca(nomeRaca);
 		String sql = "INSERT INTO raca (nome, id_especie) VALUES (?, ?)";

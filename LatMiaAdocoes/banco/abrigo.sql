@@ -78,8 +78,8 @@ INSERT INTO raca (nome, id_especie) VALUES
     ('Siamês', 2), ('Persa', 2), ('SRD', 2);
 
 INSERT INTO funcionario (cpf, nome, telefone, data_nascimento, login, senha_hash) VALUES
-    ('52998224725', 'Administrador', '47999999999', '1990-01-01', 'admin',
-     '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9');
+    ('52998224725', 'Administrador', '47999999999', '1990-01-01', 'twingo',
+     '6253fa3115ce66e4fe4380c4749e04d04517d8508844351339e26daed5386247');
 
 INSERT INTO adotante (cpf, nome, telefone, data_nascimento, endereco, tipo_moradia) VALUES
     ('08301661305', 'Ana Souza',   '47988881111', '1990-04-12', 'Rua das Flores, 120',        'CASA'),

@@ -9,7 +9,6 @@ public class LoginBO {
 
 	private final FuncionarioDAO funcionarioDAO = new FuncionarioDAO();
 
-	// Devolve o funcionário se login e senha estiverem certos; senão, null
 	public Funcionario autenticar(String login, String senha) throws SQLException {
 		if (login == null || senha == null) {
 			return null;
@@ -21,7 +20,6 @@ public class LoginBO {
 		return f;
 	}
 
-	// RN06: a senha nunca é guardada em texto puro
 	public static String hash(String senha) {
 		try {
 			MessageDigest md = MessageDigest.getInstance("SHA-256");

@@ -27,7 +27,6 @@ public class Raca {
 		this.nome = nome;
 	}
 
-	// Sem setEspecie(): a raça pertence a uma espécie desde que nasce
 	public Especie getEspecie() {
 		return especie;
 	}

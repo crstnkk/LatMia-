@@ -12,7 +12,7 @@ public class ConexaoBD {
 	public static Connection getConexao() throws SQLException {
 		Connection c = DriverManager.getConnection(URL);
 		try (Statement st = c.createStatement()) {
-			st.execute("PRAGMA foreign_keys = ON"); // só o SQLite precisa deste comando
+			st.execute("PRAGMA foreign_keys = ON");
 		}
 		return c;
 	}

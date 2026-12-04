@@ -9,7 +9,6 @@ import LatMia.especie.EspecieDAO;
 import LatMia.especie.Raca;
 import LatMia.funcionario.Funcionario;
 
-// Regras de negócio do animal. Erros de regra viram IllegalArgumentException (com a mensagem pronta).
 public class AnimalBO {
 
 	private final AnimalDAO animalDAO = new AnimalDAO();
@@ -52,7 +51,6 @@ public class AnimalBO {
 		return a;
 	}
 
-	// Reaproveita a espécie e a raça se já existirem; senão cria (a raça nasce pela espécie)
 	private Raca obterRaca(String nomeEspecie, String nomeRaca) throws SQLException {
 		Especie especie = especieDAO.buscarPorNome(nomeEspecie);
 		if (especie == null) {
@@ -80,7 +78,6 @@ public class AnimalBO {
 		return animalDAO.buscarPorId(id);
 	}
 
-	// Edita só os dados do animal; espécie e raça não mudam por aqui
 	public void editar(Animal a) throws SQLException {
 		exigirTexto(a.getNome(), "O nome");
 		if (a.getPeso() <= 0) {
@@ -89,7 +86,6 @@ public class AnimalBO {
 		animalDAO.atualizar(a);
 	}
 
-	// RN02: animal não é excluído, só inativado
 	public void inativar(int id) throws SQLException {
 		Animal a = buscarExistente(id);
 		if (a.getStatus().equals("ADOTADO")) {
@@ -99,7 +95,6 @@ public class AnimalBO {
 		animalDAO.atualizar(a);
 	}
 
-	// RF05 e RN04: soma ao custo do animal; valor negativo é recusado pela própria ficha
 	public void registrarCusto(int id, double valor) throws SQLException {
 		Animal a = buscarExistente(id);
 		if (a.getStatus().equals("ADOTADO")) {

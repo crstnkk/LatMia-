@@ -13,6 +13,7 @@ import LatMia.animal.Animal;
 import LatMia.animal.AnimalBO;
 import LatMia.funcionario.Funcionario;
 import LatMia.funcionario.LoginBO;
+import LatMia.relatorio.GraficosGoogle;
 import LatMia.relatorio.RelatorioBO;
 
 public class MenuFuncionario {
@@ -21,6 +22,7 @@ public class MenuFuncionario {
 	private static final AnimalBO animalBO = new AnimalBO();
 	private static final AdotanteBO adotanteBO = new AdotanteBO();
 	private static final AdocaoBO adocaoBO = new AdocaoBO();
+	private static final RelatorioBO relatorioBO = new RelatorioBO();
 
 	private static Funcionario logado;
 
@@ -71,10 +73,11 @@ public class MenuFuncionario {
 				case 4 -> inativarAnimal();
 				case 5 -> registrarAdocao();
 				case 6 -> listarAdocoes();
+				case 7 -> menuRelatorios();
 				default -> System.out.println("Opção inválida.");
 				}
 			} catch (IllegalArgumentException e) {
-				System.out.println("Atenção: " + e.getMessage());
+				System.out.println("Atenção: " + e.getMessage()); 
 			} catch (SQLException e) {
 				System.out.println("Erro no banco de dados: " + e.getMessage());
 			}
@@ -115,7 +118,6 @@ public class MenuFuncionario {
 	}
 
 	private static void registrarCusto() throws SQLException {
-		listarAnimais(animalBO.listarTodos());
 		int codigo = Teclado.lerInt("Código do animal: ");
 		double valor = Teclado.lerDouble("Valor do custo (R$): ");
 		animalBO.registrarCusto(codigo, valor);
@@ -140,7 +142,7 @@ public class MenuFuncionario {
 
 		String cpf = Teclado.lerTexto("CPF do adotante: ");
 		if (adotanteBO.buscarPorCpf(cpf) == null) {
-			cadastrarAdotante(cpf); 
+			cadastrarAdotante(cpf);
 		}
 
 		System.out.println("Animais disponíveis:");
@@ -192,5 +194,23 @@ public class MenuFuncionario {
 			}
 		}
 	}
-}
 
+	// -------------------------------------------------------------- relatórios
+
+	private static void menuRelatorios() throws SQLException {
+		System.out.println("\n--- RELATÓRIOS ---");
+		System.out.println("1 - Taxa de adoção por pedigree");
+		System.out.println("2 - Tempo médio de estadia");
+		System.out.println("3 - Custo veterinário por animal");
+		System.out.println("4 - Entradas e saídas por mês");
+		int opcao = Teclado.lerInt("Escolha: ");
+
+		switch (opcao) {
+		case 1 -> GraficosGoogle.taxaAdocaoPorPedigree(relatorioBO.taxaAdocaoPorPedigree());
+		case 2 -> GraficosGoogle.tempoMedioEstadia(relatorioBO.tempoMedioEstadia());
+		case 3 -> GraficosGoogle.custoPorAnimal(relatorioBO.custoPorAnimal());
+		case 4 -> GraficosGoogle.movimentacaoMensal(relatorioBO.movimentacaoMensal());
+		default -> System.out.println("Opção inválida.");
+		}
+	}
+}

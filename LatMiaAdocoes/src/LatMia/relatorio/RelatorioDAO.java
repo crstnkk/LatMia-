@@ -13,7 +13,6 @@ import java.util.TreeMap;
 
 import LatMia.banco.ConexaoBD;
 
-// Consultas dos relatórios: o resultado sai em DTOs, não em entidades
 public class RelatorioDAO {
 
 	public List<TaxaAdocaoPedigreeDTO> taxaAdocaoPorPedigree() throws SQLException {
@@ -65,7 +64,6 @@ public class RelatorioDAO {
 	}
 
 	public List<MovimentacaoMensalDTO> movimentacaoMensal() throws SQLException {
-		// mes -> {entradas, saidas}
 		Map<String, int[]> meses = new TreeMap<>();
 
 		String sqlEntradas = "SELECT SUBSTR(data_entrada, 1, 7) AS mes, COUNT(*) AS qtd "
