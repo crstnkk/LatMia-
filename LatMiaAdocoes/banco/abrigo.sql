@@ -1,5 +1,3 @@
--- Login de teste: admin / admin123 (a senha é guardada como hash SHA-256)
-
 DROP TABLE IF EXISTS ficha_tecnica;
 DROP TABLE IF EXISTS animal;
 DROP TABLE IF EXISTS adocao;
@@ -69,7 +67,6 @@ CREATE TABLE ficha_tecnica (
     cpf_funcionario   TEXT REFERENCES funcionario(cpf)
 );
 
--- ===== DADOS PADRÃO =====
 
 INSERT INTO especie (nome) VALUES ('Cachorro'), ('Gato');
 

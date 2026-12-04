@@ -86,6 +86,7 @@ public class MenuFuncionario {
 	}
 
 	private static void cadastrarAnimal() throws SQLException {
+		listarAnimais(animalBO.listarTodos());
 		System.out.println("\n--- CADASTRAR ANIMAL ---");
 		String nome = Teclado.lerTexto("Nome: ");
 		String especie = Teclado.lerTexto("Espécie (ex.: Cachorro, Gato): ");
@@ -116,6 +117,7 @@ public class MenuFuncionario {
 	}
 
 	private static void registrarCusto() throws SQLException {
+		listarAnimais(animalBO.listarTodos());
 		int codigo = Teclado.lerInt("Código do animal: ");
 		double valor = Teclado.lerDouble("Valor do custo (R$): ");
 		animalBO.registrarCusto(codigo, valor);

@@ -18,7 +18,8 @@ public class MenuAdotante {
 
 	public static void abrir() {
 		while (true) {
-			System.out.println("\n===== ABRIGO LatMia =====");
+			mostrarAscii();
+			System.out.println("\n  ===== ABRIGO LatMia® =====");
 			System.out.println("1 - Ver animais disponíveis para adoção");
 			System.out.println("2 - Entrar como funcionário");
 			System.out.println("0 - Sair");
@@ -114,5 +115,18 @@ public class MenuAdotante {
 		System.out.println("Entrou em:      " + ficha.getDataEntrada().format(Teclado.FORMATO_DATA));
 		System.out.println("Dias no abrigo: " + ficha.calcularEstadia());
 		System.out.println("Custo vet.:     R$ " + String.format("%.2f", ficha.getCustoVeterinario()));
+	}
+	public static void mostrarAscii() {
+		
+		System.out.println("                        ");
+		System.out.println("          @@@  @@@      ");
+		System.out.println("         @@@@  @@@@     ");
+		System.out.println("      @  @@@@  @@@@  @  ");
+		System.out.println("     @@@@          @@@@ ");
+		System.out.println("     @@@@   @@@@   @@@@ ");
+		System.out.println("          @@@@@@@@      ");
+		System.out.println("       @@@@@@@@@@@@@@   ");
+		System.out.println("       @@@@@@@@@@@@@@   ");
+		System.out.println("       @@@@@@  @@@@@@   ");
 	}
 }

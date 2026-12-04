@@ -23,7 +23,7 @@ public class Teclado {
 			try {
 				return Integer.parseInt(lerTexto(pergunta));
 			} catch (NumberFormatException e) {
-				System.out.println("Digite um número inteiro.");
+				System.out.println("Digite um número inteiro: ");
 			}
 		}
 	}
@@ -33,7 +33,7 @@ public class Teclado {
 			try {
 				return Double.parseDouble(lerTexto(pergunta).replace(',', '.'));
 			} catch (NumberFormatException e) {
-				System.out.println("Digite um número (ex.: 12,5).");
+				System.out.println("Digite um número: ");
 			}
 		}
 	}
@@ -47,7 +47,7 @@ public class Teclado {
 			if (resposta.equals("n")) {
 				return false;
 			}
-			System.out.println("Responda s ou n.");
+			System.out.println("Responda s ou n: ");
 		}
 	}
 
@@ -56,7 +56,7 @@ public class Teclado {
 			try {
 				return LocalDate.parse(lerTexto(pergunta), ENTRADA_DATA);
 			} catch (DateTimeParseException e) {
-				System.out.println("Data inválida. Use dd/mm/aaaa.");
+				System.out.println("Data inválida. Use dd/mm/aaaa: ");
 			}
 		}
 	}
